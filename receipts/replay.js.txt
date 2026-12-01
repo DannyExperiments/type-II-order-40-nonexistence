@@ -1,0 +1,11 @@
+{
+  target: {
+    valency: 18,
+    crossPaths: 8,
+    withinPaths: 12,
+    skewSquare: 48,
+    restrictionDimension: 30
+  },
+  hypotheticalDeterminantThreeAdicValuation: 15,
+  checkedPositiveControl: '(4,4)'
+}

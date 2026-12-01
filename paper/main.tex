@@ -1,0 +1,73 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<5><6><7><8> cmr8 <9> cmr9 <10><10.95> cmr10 <12><14.4><17.28><20.74><24.88> cmr12}{}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\title{Nonexistence of the forty-vertex type-II association scheme}
+\date{1 December 2026}
+\begin{document}
+\begin{abstract}
+The type-II scheme with ten teams of four does not exist, even in a rational matrix relaxation. A skew restriction on team-sum-zero vectors forces a nonsquare determinant, contrary to the Pfaffian identity. The same calculation supplies a square-ratio condition for other team sizes.
+\end{abstract}
+\maketitle
+\section{The forty-vertex feasibility problem}
+
+Higashitani and Kurihara ask whether ten teams of four can form a type-II imprimitive non-symmetric three-class association scheme \cite[Problem~8.3, p.~43]{source}. J{\o}rgensen records this unrestricted case as open and excludes the case with a regular automorphism group \cite[Table~4]{order64}. We prove an obstruction over \(\mathbb Q\).
+
+\begin{theorem}
+Put \(B=I_{10}\otimes J_4\), let \(I\) be the identity of order \(40\), and let \(J\) be the all-ones matrix. There is no rational matrix \(A\) of order \(40\) satisfying
+\[
+A+A^{\mathrm{T}}=J-B,\quad AJ=JA=18J,\quad
+A^2=8(A+A^{\mathrm{T}})+12(B-I).
+\]
+In particular the specified type-II scheme does not exist.
+\end{theorem}
+
+\begin{proof}
+The scheme relations follow from the type-II two-step path parameters \cite[Theorem~4.4]{team}. Put \(K=J-B=A+A^{\mathrm{T}}\), and \(S=A-A^{\mathrm{T}}\). Then \(SJ=JS=0\). The square \(A^2\) is symmetric, so \(KS+SK=0\), or \(BS+SB=0\). Left and right multiplication of this relation by \(B\) and subtraction gives \(4(BS-SB)=0\), since \(B^2=4B\). Hence \(BS=SB=0\).
+
+Using \(J^2=40J\) and \(BJ=JB=4J\) gives \(K^2=32J+4B\). Thus
+\[
+S^2=4A^2-K^2=12B-48I.
+\]
+In each team take the three rational orthonormal vectors
+\[
+\tfrac12(1,1,-1,-1),\quad
+\tfrac12(1,-1,1,-1),\quad
+\tfrac12(1,-1,-1,1).
+\]
+They form an orthonormal basis of the team-sum-zero space, of dimension \(30\). Since \(BS=0\), \(S\) preserves the space. Its matrix \(T\) in this basis is rational skew-symmetric and \(T^2=-48I_{30}\).
+
+It follows that \(|\det(T)|=48^{15}\). The determinant of a rational even-dimensional skew-symmetric matrix is the square of its Pfaffian. This square identity also follows by rational congruence reduction into alternating \(2\)-by-\(2\) blocks. But \(48^{15}\) has odd valuation at \(3\), a contradiction.
+\end{proof}
+
+\section{A general square-ratio condition}
+
+For \(m\) teams of even size \(r\), the path counts in \cite[Theorem~4.4]{team} are
+\[
+\alpha=\beta=(m-2)r/4,\qquad
+\gamma=(m-1)r^2/[4(r-1)].
+\]
+Put \(B=I_m\otimes J_r\). Again \(BS=SB=0\), and
+\[
+K^2=(m-2)rJ+rB,\qquad
+S^2=-D(I-B/r),\quad D=\frac{r^2(m-1)}{r-1}.
+\]
+On the team-sum-zero space of dimension \(d=m(r-1)\), the skew restriction is nonsingular. Thus \(d\), and hence \(m\), is even. For each team use the rational basis \(e_i-e_r\), \(1\le i<r\). Let \(F\) have these columns, so its Gram determinant is \(r^m\), from the blocks \(I_{r-1}+J_{r-1}\). If \(R\) represents \(S\) in this basis, \(F^{\mathrm{T}}SF=(F^{\mathrm{T}}F)R\) is alternating and its determinant has magnitude \(r^m D^{d/2}\). Since \(r^m\) is a square, for \(m\equiv2\pmod 4\) this forces \((m-1)/(r-1)\) to be a square in \(\mathbb Q\). It is integral by the condition \(r-1\mid m-1\) in \cite{team}, hence an integer square. For \(r\equiv0\pmod4\), the ratio would be \(3\pmod4\), ruling out that parameter pair.
+
+\section{The first order in the range \(4\le r<m\)}
+
+The positive construction for \((r,m)=(4,16)\) is due to J{\o}rgensen \cite[Theorem~9]{order64}. If \(r\ge6\), the ratio \((m-1)/(r-1)\) is odd and at least three, so the order is at least \(r(3r-2)\ge96\). If \(r=4\), the first possibilities are \(m=10\) and \(m=16\), and the theorem excludes \(m=10\). Thus \(64\) is the least order in this parameter range. The equal-team-size-and-number case is separate.
+
+\section*{Verification and disclosure}
+The manuscript is a private candidate with AI-assisted preparation. The director's first mathematical pass and literature comparison are included with the source. The Lean file checks the team-size-four rational-basis orthogonality and the divisibility of integer squares at the prime three. Finite replays serve as diagnostics. External peer review remains pending.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

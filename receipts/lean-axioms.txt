@@ -1,0 +1,2 @@
+'teamHadamardBasis' does not depend on any axioms
+'threeDividesSquareOnlyIfItDividesBase' depends on axioms: [propext, Quot.sound]

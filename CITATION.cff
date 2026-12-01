@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite the manuscript using these details."
+title: "Nonexistence of the forty-vertex type-II association scheme"
+type: software
+authors:
+  - name: DannyExperiments
+preferred-citation:
+  type: article
+  title: "Nonexistence of the forty-vertex type-II association scheme"
+  authors:
+    - name: DannyExperiments
+repository-code: "https://github.com/DannyExperiments/type-II-order-40-nonexistence"
